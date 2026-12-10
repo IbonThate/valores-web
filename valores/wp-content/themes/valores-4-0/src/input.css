@@ -1,0 +1,34 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  :focus-visible { outline: 3px solid #1b1740; outline-offset: 3px; box-shadow: 0 0 0 6px #fff; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  }
+}
+
+@layer components {
+  .skip-link { @apply absolute left-4 -top-20 z-50 rounded-full bg-ink px-5 py-3 font-bold text-white focus:top-4; }
+  .btn { @apply inline-flex items-center justify-center rounded-full px-6 py-3 text-base font-extrabold transition-transform hover:-translate-y-0.5; }
+  .btn-pink { @apply bg-pink text-white; }
+  .btn-ink { @apply bg-ink text-white; }
+  .btn-white { @apply bg-white text-ink; }
+  .a11y-btn { @apply rounded-full border border-white/60 px-3 py-1 font-bold hover:bg-white hover:text-ink; }
+  .a11y-btn[aria-pressed="true"] { @apply border-iniciativa bg-iniciativa text-ink; }
+  .main-nav a { @apply block rounded-full px-4 py-2 font-bold hover:bg-ink/10; }
+  .main-nav .current-menu-item > a { @apply bg-ink text-white; }
+  .field { @apply w-full rounded-2xl border-2 border-ink/40 bg-white px-4 py-3 text-base text-ink; }
+  .field:focus { @apply border-pink; }
+  .nav-links { @apply flex flex-wrap gap-2; }
+  .page-numbers { @apply rounded-full border-2 border-ink px-4 py-2 font-bold; }
+  .page-numbers.current { @apply bg-ink text-white; }
+}
+
+/* Modo alto contraste (botón de la barra de accesibilidad) */
+.hc body, .hc header, .hc main, .hc section, .hc article, .hc footer, .hc div { background-color: #000 !important; color: #fff !important; }
+.hc a { color: #ffea00 !important; text-decoration: underline; }
+.hc .btn, .hc .field, .hc article { border: 2px solid #fff !important; }
+.hc svg { color: #fff !important; }
